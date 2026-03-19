@@ -13,7 +13,15 @@ if not exist "%VENV_PYTHON%" (
     echo [ERROR] Could not find Python at:
     echo %VENV_PYTHON%
     echo.
-    echo Please make sure this file is inside your Stability Matrix folder.
+    echo Please make sure this .bat file is in your main Stability Matrix folder.
+    pause
+    exit /b
+)
+
+if not exist "Smart Updater\smart_update_gui.py" (
+    color 0C
+    echo [ERROR] Could not find the python script.
+    echo Please make sure smart_update_gui.py is inside the "Smart Updater" folder.
     pause
     exit /b
 )
@@ -31,7 +39,8 @@ if %errorlevel% NEQ 0 (
 
 :: --- LAUNCH ---
 color 0A
-"%VENV_PYTHON%" smart_update_gui.py
+:: Run the script located inside the subfolder
+"%VENV_PYTHON%" "Smart Updater\smart_update_gui.py"
 
 :: --- CRASH HANDLER ---
 if %errorlevel% NEQ 0 (
